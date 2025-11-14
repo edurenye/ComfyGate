@@ -1,0 +1,10 @@
+{
+  "info": "This is a minimal example workflow stub. Replace with a real ComfyUI workflow exported JSON.",
+  "nodes": {
+    "input": {
+      "type": "Prompt",
+      "args": {}
+    }
+  },
+  "connections": {}
+}

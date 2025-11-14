@@ -1,0 +1,16 @@
+services:
+  comfygate:
+    container_name: comfygate
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - COMFYUI_URL=${COMFYUI_URL:-http://host.docker.internal:8188}
+      - COMFYUI_PROCESS_PATH=${COMFYUI_PROCESS_PATH:-/api/process}
+      - WORKFLOWS_DIR=/app/workflows
+      - ADMIN_KEY=${ADMIN_KEY:-admin-secret}
+    volumes:
+      - ./workflows:/app/workflows
+    restart: unless-stopped
